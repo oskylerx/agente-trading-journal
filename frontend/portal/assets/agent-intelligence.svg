@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none" role="img" aria-labelledby="ag-title ag-desc">
+  <title id="ag-title">Ilustración Agente de IA</title>
+  <desc id="ag-desc">Diagrama tridimensional con núcleo LLM y Router conectado a nodos de NLP, Tools, Stats y Trace.</desc>
+  <defs>
+    <linearGradient id="ag-bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#081326"/>
+      <stop offset="55%" stop-color="#111C3A"/>
+      <stop offset="100%" stop-color="#1B183C"/>
+    </linearGradient>
+    <radialGradient id="ag-glow-indigo" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#7757D9" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#225FBB" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#081326" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ag-glow-coral" cx="76%" cy="28%" r="28%">
+      <stop offset="0%" stop-color="#FF9F68" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#081326" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ag-core" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#225FBB"/>
+      <stop offset="55%" stop-color="#7757D9"/>
+      <stop offset="100%" stop-color="#FF9F68"/>
+    </linearGradient>
+    <linearGradient id="ag-node" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#162547"/>
+      <stop offset="100%" stop-color="#0B162B"/>
+    </linearGradient>
+    <filter id="ag-shadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#020612" flood-opacity="0.68"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo y luz ambiente -->
+  <rect width="640" height="360" rx="16" fill="url(#ag-bg)"/>
+  <rect width="640" height="360" rx="16" fill="url(#ag-glow-indigo)"/>
+  <rect width="640" height="360" rx="16" fill="url(#ag-glow-coral)"/>
+
+  <!-- Anillos orbitales isométricos -->
+  <ellipse cx="320" cy="184" rx="228" ry="86" stroke="#A78BFA" stroke-opacity="0.16" stroke-width="1.2"/>
+  <ellipse cx="320" cy="184" rx="154" ry="56" stroke="#FF9F68" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="5 5"/>
+
+  <!-- Rutas de enrutamiento (Patrón 7 + Patrón 1) -->
+  <g stroke-width="2.2" stroke-linecap="round">
+    <path d="M262 162 C210 132, 182 114, 152 104" stroke="#20D6D0"/>
+    <path d="M378 162 C430 132, 458 114, 488 104" stroke="#FF9F68"/>
+    <path d="M262 204 C210 232, 182 248, 152 258" stroke="#A78BFA"/>
+    <path d="M378 204 C430 232, 458 248, 488 258" stroke="#4EE3AD"/>
+  </g>
+
+  <!-- Puntos de flujo en conexiones -->
+  <circle cx="206" cy="130" r="4" fill="#20D6D0"/>
+  <circle cx="434" cy="130" r="4" fill="#FF9F68"/>
+  <circle cx="206" cy="236" r="4" fill="#A78BFA"/>
+  <circle cx="434" cy="236" r="4" fill="#4EE3AD"/>
+
+  <!-- Núcleo central 2.5D: LLM + Router -->
+  <g filter="url(#ag-shadow)">
+    <!-- Sombra / base inferior 3D -->
+    <polygon points="320,124 390,160 390,218 320,254 250,218 250,160" fill="#101B36" stroke="#7757D9" stroke-width="1.6"/>
+    <!-- Cara superior isométrica -->
+    <polygon points="320,108 390,144 320,180 250,144" fill="#192A52" stroke="url(#ag-core)" stroke-width="2"/>
+    <!-- Cara izquierda -->
+    <polygon points="250,144 320,180 320,248 250,212" fill="#12203E" stroke="#4965B5" stroke-width="1.2"/>
+    <!-- Cara derecha -->
+    <polygon points="390,144 320,180 320,248 390,212" fill="#1C224A" stroke="#FF9F68" stroke-opacity="0.7" stroke-width="1.2"/>
+    <!-- Emblema central -->
+    <circle cx="320" cy="144" r="18" fill="#0B1326" stroke="url(#ag-core)" stroke-width="2.2"/>
+    <text x="320" y="148" text-anchor="middle" fill="#F5F8FE" font-family="monospace" font-size="11.5" font-weight="700">LLM</text>
+    <text x="320" y="206" text-anchor="middle" fill="#A78BFA" font-family="monospace" font-size="9.5" font-weight="700">ROUTER</text>
+    <text x="320" y="220" text-anchor="middle" fill="#FF9F68" font-family="monospace" font-size="8.5">P7 + P1</text>
+  </g>
+
+  <!-- Nodo 1: NLP (Predictor Original) -->
+  <g filter="url(#ag-shadow)">
+    <rect x="44" y="62" width="124" height="66" rx="12" fill="url(#ag-node)" stroke="#20D6D0" stroke-width="1.5"/>
+    <circle cx="66" cy="83" r="6" fill="#20D6D0"/>
+    <text x="80" y="87" fill="#F5F8FE" font-family="monospace" font-size="11.5" font-weight="700">NLP</text>
+    <text x="58" y="107" fill="#B7C8DA" font-family="monospace" font-size="9.5">clasificar_bitacora</text>
+  </g>
+
+  <!-- Nodo 2: Tools (Validación + Allowlist) -->
+  <g filter="url(#ag-shadow)">
+    <rect x="472" y="62" width="124" height="66" rx="12" fill="url(#ag-node)" stroke="#FF9F68" stroke-width="1.5"/>
+    <circle cx="494" cy="83" r="6" fill="#FF9F68"/>
+    <text x="508" y="87" fill="#F5F8FE" font-family="monospace" font-size="11.5" font-weight="700">Tools</text>
+    <text x="486" y="107" fill="#B7C8DA" font-family="monospace" font-size="9.5">allowlist + schema</text>
+  </g>
+
+  <!-- Nodo 3: Stats (Historial y Métricas) -->
+  <g filter="url(#ag-shadow)">
+    <rect x="44" y="232" width="124" height="66" rx="12" fill="url(#ag-node)" stroke="#A78BFA" stroke-width="1.5"/>
+    <circle cx="66" cy="253" r="6" fill="#A78BFA"/>
+    <text x="80" y="257" fill="#F5F8FE" font-family="monospace" font-size="11.5" font-weight="700">Stats</text>
+    <text x="58" y="277" fill="#B7C8DA" font-family="monospace" font-size="9.5">errores &amp; winrate</text>
+  </g>
+
+  <!-- Nodo 4: Trace (Trazabilidad) -->
+  <g filter="url(#ag-shadow)">
+    <rect x="472" y="232" width="124" height="66" rx="12" fill="url(#ag-node)" stroke="#4EE3AD" stroke-width="1.5"/>
+    <circle cx="494" cy="253" r="6" fill="#4EE3AD"/>
+    <text x="508" y="257" fill="#F5F8FE" font-family="monospace" font-size="11.5" font-weight="700">Trace</text>
+    <text x="486" y="277" fill="#B7C8DA" font-family="monospace" font-size="9.5">trace_id • ms • ok</text>
+  </g>
+
+  <!-- Etiqueta inferior -->
+  <rect x="200" y="302" width="240" height="28" rx="14" fill="#0C1B2D" stroke="#7757D9" stroke-opacity="0.7"/>
+  <text x="320" y="320" text-anchor="middle" fill="#F5F8FE" font-family="monospace" font-size="11" font-weight="700">OLLAMA LOCAL • TOOL USE • ROUTER</text>
+</svg>

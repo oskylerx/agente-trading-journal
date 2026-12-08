@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TradingJournal AI Lab — Portal Principal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/portal/portal.css">
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+  <div class="ambient-orb orb-teal" aria-hidden="true"></div>
+  <div class="ambient-orb orb-indigo" aria-hidden="true"></div>
+
+  <header class="portal-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="2" y="2" width="22" height="22" rx="6" fill="#0C1B2D" stroke="#20D6D0" stroke-width="1.5"/>
+            <path d="M7 17V12M13 17V8M19 17V10" stroke="#20D6D0" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="19" cy="7.5" r="2" fill="#FF9F68"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-title">TradingJournal AI Lab</span>
+          <span class="brand-sub">Tópicos y Programación Avanzada • Ing. Kenji</span>
+        </span>
+      </a>
+
+      <nav class="header-meta" aria-label="Estado y documentación">
+        <div class="status-pill" id="portalApiPill" role="status" aria-live="polite">
+          <span class="status-dot" id="portalApiDot" aria-hidden="true"></span>
+          <span id="portalApiText">Verificando servicio...</span>
+        </div>
+        <a class="header-link" href="/docs" target="_blank" rel="noopener">API Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        <span>Evolución de Proyecto Integrador</span>
+      </div>
+      <h1 class="hero-title" id="hero-title">De la clasificación NLP a un agente de IA</h1>
+      <p class="hero-subtitle">
+        Accede al dashboard original de clasificación TF-IDF del primer parcial o interactúa con el agente autónomo que razona, enruta y consulta ese mismo modelo como herramienta.
+      </p>
+    </section>
+
+    <section class="cards-stage" aria-label="Selección de módulos del proyecto">
+      <!-- TARJETA A: PRIMER PARCIAL -->
+      <article class="module-card card-journal" data-tilt>
+        <div class="card-specular" aria-hidden="true"></div>
+        <div class="card-top">
+          <span class="module-badge badge-journal">Primer parcial</span>
+          <span class="module-tech">TF-IDF • LogisticRegression</span>
+        </div>
+
+        <figure class="card-media">
+          <img
+            src="/portal/assets/trading-journal.svg"
+            alt="Ilustración isométrica de bitácora de trading en español convertida en tokens NLP, velas OHLC y barras de clasificación"
+            width="640"
+            height="360"
+            loading="eager"
+          >
+        </figure>
+
+        <div class="card-body">
+          <h2 class="card-title">TradingJournal NLP</h2>
+          <p class="card-desc">
+            Clasificación de bitácoras con TF-IDF y Machine Learning. Visualiza paso a paso la limpieza, conservación de negaciones y el radar de Deriv Volatility 100.
+          </p>
+          <ul class="card-points">
+            <li>Pipeline NLP paso a paso (lemas, bigramas y pesos)</li>
+            <li>Estadísticas reales y comparativa con MultinomialNB</li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <a class="card-cta cta-journal" href="/journal/">
+            <span>Abrir primer parcial</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- TARJETA B: PROYECTO FINAL -->
+      <article class="module-card card-agent" data-tilt>
+        <div class="card-specular" aria-hidden="true"></div>
+        <div class="card-top">
+          <span class="module-badge badge-agent">Proyecto final</span>
+          <span class="module-tech">Ollama • Router • Tool Use</span>
+        </div>
+
+        <figure class="card-media">
+          <img
+            src="/portal/assets/agent-intelligence.svg"
+            alt="Diagrama isométrico del Agente de IA con núcleo LLM y Router conectado a herramientas NLP, estadísticas y trazabilidad"
+            width="640"
+            height="360"
+            loading="eager"
+          >
+        </figure>
+
+        <div class="card-body">
+          <h2 class="card-title">Agente de IA</h2>
+          <p class="card-desc">
+            LLM local, Router y Tool Use sobre el modelo existente. Decide la ruta adecuada, invoca herramientas permitidas y explica resultados con trazabilidad completa.
+          </p>
+          <ul class="card-points">
+            <li>Patrón 7 (Router) y Patrón 1 (Tool Use) verificables</li>
+            <li>Panel «Cómo decidió el agente» con <code>trace_id</code> real</li>
+          </ul>
+        </div>
+
+        <div class="card-footer">
+          <a class="card-cta cta-agent" href="/agente/">
+            <span>Abrir proyecto final</span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <aside class="bridge-strip" aria-label="Relación entre ambos módulos">
+      <div class="bridge-node node-nlp">1. Clasificación NLP</div>
+      <div class="bridge-connector" aria-hidden="true">
+        <span class="connector-line"></span>
+        <span class="connector-pill">Tool Use</span>
+        <span class="connector-line"></span>
+      </div>
+      <div class="bridge-node node-agent">2. Razonamiento Agente IA</div>
+      <p class="bridge-text">
+        El primer parcial genera la clasificación; el segundo la utiliza como herramienta y razona sobre ella sin alterar el predictor original.
+      </p>
+    </aside>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="footer-inner">
+      <span>TradingJournal NLP + Agente IA • Dominio exclusivo de análisis de bitácoras en español (sin ejecución en brokers)</span>
+      <span class="footer-links">
+        <a href="/journal/">Primer parcial</a>
+        <span aria-hidden="true">•</span>
+        <a href="/agente/">Agente IA</a>
+        <span aria-hidden="true">•</span>
+        <a href="/api/v1/health" target="_blank" rel="noopener">Health JSON</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="/portal/portal.js"></script>
+</body>
+</html>
