@@ -20,7 +20,8 @@ from typing import AsyncGenerator
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 # Asegurar que el directorio raíz del proyecto esté en sys.path
 ROOT_DIR = Path(__file__).resolve().parents[1]
@@ -42,6 +43,9 @@ MODELS_DIR = ROOT_DIR / "models_prod"
 PROD_PIPELINE_PATH = MODELS_DIR / "pipeline_prod.joblib"
 METRICS_REPORT_PATH = MODELS_DIR / "metrics_report.json"
 HISTORY_PATH = ROOT_DIR / "data" / "processed" / "journal_history.json"
+FRONTEND_DIR = ROOT_DIR / "frontend"
+PORTAL_DIR = FRONTEND_DIR / "portal"
+AGENT_DIR = FRONTEND_DIR / "agent"
 
 
 @asynccontextmanager
@@ -126,9 +130,9 @@ app.add_middleware(
 app.include_router(api_router, prefix="/api/v1")
 
 
-@app.get("/", tags=["General"])
-async def root() -> JSONResponse:
-    """Ruta raíz de bienvenida e información del servicio."""
+@app.get("/api/v1/info", tags=["General"])
+async def api_info() -> JSONResponse:
+    """Información técnica de la API REST."""
     return JSONResponse(
         content={
             "service": "TradingJournal NLP API",
@@ -143,6 +147,25 @@ async def root() -> JSONResponse:
             },
         }
     )
+
+
+@app.get("/", include_in_schema=False)
+async def root():
+    """Sirve el portal principal cuando está presente; conserva respaldo JSON."""
+    portal_index = PORTAL_DIR / "index.html"
+    if portal_index.exists():
+        return FileResponse(portal_index)
+    return await api_info()
+
+
+if PORTAL_DIR.exists():
+    app.mount("/portal", StaticFiles(directory=str(PORTAL_DIR), html=True), name="portal")
+
+if AGENT_DIR.exists():
+    app.mount("/agente", StaticFiles(directory=str(AGENT_DIR), html=True), name="agente")
+
+if FRONTEND_DIR.exists():
+    app.mount("/journal", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="journal")
 
 
 if __name__ == "__main__":
