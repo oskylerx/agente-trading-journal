@@ -33,6 +33,7 @@ try:
 except ImportError:
     joblib = None  # type: ignore[assignment]
 
+from api.agent_routes import agent_router
 from api.routes import router as api_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -128,6 +129,7 @@ app.add_middleware(
 
 # Registrar rutas bajo el prefijo unificado /api/v1
 app.include_router(api_router, prefix="/api/v1")
+app.include_router(agent_router, prefix="/api/v1")
 
 
 @app.get("/api/v1/info", tags=["General"])
