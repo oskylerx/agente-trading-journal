@@ -28,8 +28,8 @@ Tu única tarea es decidir qué especialista debe atender el mensaje del usuario
 
 Rutas permitidas:
 1. "diagnostico": El usuario describe una operación, bitácora, entrada/salida, indicador (RSI, MACD, EMA, Bollinger) o error operativo para clasificar y diagnosticar.
-2. "estadisticas": El usuario pregunta por estadísticas históricas de la bitácora, errores frecuentes, winrate, rendimiento por indicador, Volatility 100 o métricas de los modelos ML.
-3. "aclaracion": El mensaje es demasiado vago o incompleto (ej. "¿Qué hice mal?", "Analiza mi trade", "Ayúdame") y NO incluye una operación concreta ni solicita estadísticas globales.
+2. "estadisticas": El usuario pregunta por estadísticas históricas de la bitácora, errores frecuentes (ej. "¿Cuáles son mis errores más frecuentes?"), winrate, rendimiento por indicador, Volatility 100 o métricas de los modelos ML.
+3. "aclaracion": El mensaje es demasiado vago o incompleto sobre una operación individual (ej. "¿Qué hice mal?", "Analiza mi trade", "Ayúdame") y NO solicita estadísticas globales ni errores frecuentes.
 4. "fuera_de_alcance": El usuario pide ejecutar operaciones reales, abrir/cerrar órdenes en Deriv/MT5/brokers, calcular apalancamiento automático, predecir dirección futura de precios o temas ajenos al análisis de bitácoras de trading.
 
 Responde únicamente con JSON válido siguiendo el esquema."""

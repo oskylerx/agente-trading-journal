@@ -276,7 +276,7 @@ El servidor FastAPI ahora unifica las **tres experiencias** en `http://localhost
    - `OLLAMA_MODEL` (por defecto `qwen2.5:3b`)
    - `AGENT_MAX_STEPS` (por defecto `4`)
    - `AGENT_MAX_TOOL_CALLS` (por defecto `2`)
-   - `AGENT_TIMEOUT_SECONDS` (por defecto `30.0`)
+   - `AGENT_TIMEOUT_SECONDS` (por defecto `90.0`)
 3. Iniciar la aplicación unificada:
    ```powershell
    python -m uvicorn api.main:app --port 8000

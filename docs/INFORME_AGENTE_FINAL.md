@@ -54,7 +54,7 @@ El cliente `OllamaClient` envía la solicitud al LLM local (`OLLAMA_MODEL`, por 
 
 ## 4. Seguridad, Límites y Trazabilidad
 
-- **Límites configurables (`agent/config.py`):** `AGENT_MAX_STEPS=4`, `AGENT_MAX_TOOL_CALLS=2`, `AGENT_TIMEOUT_SECONDS=30.0`, `OLLAMA_BASE_URL`, `OLLAMA_MODEL`.
+- **Límites configurables (`agent/config.py`):** `AGENT_MAX_STEPS=4`, `AGENT_MAX_TOOL_CALLS=2`, `AGENT_TIMEOUT_SECONDS=90.0`, `OLLAMA_BASE_URL`, `OLLAMA_MODEL`.
 - **Trazabilidad (`agent/tracing.py`):** cada ejecución genera un `trace_id` único, mide `duration_ms` por paso (`router`, `tool_use`, `specialist`, `synthesis`, `error`), guarda registro JSONL en `logs/agent_traces.jsonl` y expone los pasos en la UI dentro del panel colapsable **«Cómo decidió el agente»**.
 - **Sin simulación de fallos ni trading real:** si Ollama no responde o el predictor no está cargado, el agente devuelve `status="error"` con mensaje claro sin fabricar clases ni probabilidades.
 

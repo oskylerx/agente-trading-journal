@@ -25,7 +25,7 @@ class AgentConfig:
             ollama_model=os.getenv("OLLAMA_MODEL", "qwen2.5:3b"),
             max_steps=max(1, int(os.getenv("AGENT_MAX_STEPS", "4"))),
             max_tool_calls=max(1, int(os.getenv("AGENT_MAX_TOOL_CALLS", "2"))),
-            timeout_seconds=max(5.0, float(os.getenv("AGENT_TIMEOUT_SECONDS", "30.0"))),
+            timeout_seconds=max(5.0, float(os.getenv("AGENT_TIMEOUT_SECONDS", "90.0"))),
             trace_log_path=Path(
                 os.getenv("AGENT_TRACE_PATH", str(ROOT_DIR / "logs" / "agent_traces.jsonl"))
             ),

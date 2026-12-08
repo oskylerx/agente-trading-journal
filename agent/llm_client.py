@@ -32,7 +32,7 @@ def _is_localhost(url: str) -> bool:
 class OllamaClient:
     """Cliente minimalista y verificable sobre la API REST local de Ollama."""
 
-    def __init__(self, base_url: str, model: str, timeout_seconds: float = 30.0) -> None:
+    def __init__(self, base_url: str, model: str, timeout_seconds: float = 90.0) -> None:
         self.base_url = base_url.rstrip("/")
         self.model = model
         self.timeout_seconds = timeout_seconds
