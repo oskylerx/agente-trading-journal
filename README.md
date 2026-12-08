@@ -255,3 +255,32 @@ Devuelve el reporte completo serializado: comparativa de modelos, experimentos d
 | **"Agregar o quitar una palabra protegida de stop words"** | `src/nlp/preprocessor.py` | Comentar `"no"` en `NEGATION_AND_TRADING_KEEP` (línea 51) para demostrar cómo deja de detectar el error. |
 | **"Calcular e interpretar una métrica adicional por clase"** | `src/models/evaluate.py` | Ya incluye `error_rate = 1.0 - recall` en `per_class`. Ejecutar `python src/models/evaluate.py`. |
 | **"Mostrar un dato nuevo en el Frontend"** | `frontend/app.js` | Modificar `renderPredictionResults` para mostrar el conteo de stop words descartadas o el ratio de probabilidades. |
+
+---
+
+## 7. Evolución Proyecto Final — Portal 2.5D y Agente IA (Ollama + Router + Tool Use)
+
+El servidor FastAPI ahora unifica las **tres experiencias** en `http://localhost:8000`:
+- **`/`**: Portal principal 2.5D con acceso al Primer Parcial y al Agente IA.
+- **`/journal/`**: Dashboard original del Primer Parcial preservado íntegramente.
+- **`/agente/`**: Vista aislada del Agente IA con panel de trazabilidad **«Cómo decidió el agente»**.
+- **`POST /api/v1/agent`** y **`GET /api/v1/agent/health`**: API del orquestador agéntico.
+
+### Requisitos del LLM Local (Ollama)
+1. Instalar Ollama y descargar un modelo compatible con *tool calling*:
+   ```powershell
+   ollama pull qwen2.5:3b
+   ```
+2. Variables de entorno opcionales (`agent/config.py`):
+   - `OLLAMA_BASE_URL` (por defecto `http://127.0.0.1:11434`)
+   - `OLLAMA_MODEL` (por defecto `qwen2.5:3b`)
+   - `AGENT_MAX_STEPS` (por defecto `4`)
+   - `AGENT_MAX_TOOL_CALLS` (por defecto `2`)
+   - `AGENT_TIMEOUT_SECONDS` (por defecto `30.0`)
+3. Iniciar la aplicación unificada:
+   ```powershell
+   python -m uvicorn api.main:app --port 8000
+   ```
+4. Documentación del examen final:
+   - Informe técnico y matriz de pruebas: `docs/INFORME_AGENTE_FINAL.md`
+   - Guion de defensa de 2 minutos: `docs/GUION_DEFENSA_2MIN.md`
