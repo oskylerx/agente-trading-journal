@@ -15,7 +15,6 @@ Cumple con las Secciones 5.4 y 5.5 del PDF del Proyecto Integrador:
 from __future__ import annotations
 
 import json
-import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -23,16 +22,13 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request, status
 
 from api.schemas import (
-    ExtractedTradingInfo,
     HealthResponse,
-    NLPStepBreakdown,
     PredictionRequest,
     PredictionResponse,
-    TopTfidfFeature,
     TradingStatsResponse,
 )
+from api.services import PipelineNotLoadedError, run_nlp_prediction
 from src.models.evaluate import compute_trading_statistics
-from src.nlp.vectorizer import extract_top_tfidf_features
 
 router = APIRouter()
 
@@ -78,34 +74,10 @@ async def predict_trading_journal(request: Request, payload: PredictionRequest) 
             detail="El modelo de Machine Learning no se encuentra cargado en el servidor.",
         )
 
-    t0 = time.perf_counter()
-
     try:
-        # Regla de oro del PDF: Usar el preprocesador del pipeline serializado, nunca reimplementarlo
-        preprocessor = pipeline.named_steps["preprocessor"]
-        steps = preprocessor.explain_steps(payload.text)
-        entities = preprocessor.extract_trading_entities(payload.text)
-
-        # Inferencia con el modelo ML
-        pred_label = str(pipeline.predict([payload.text])[0])
-
-        prob_dict: dict[str, float] = {}
-        confidence: float = 1.0
-        if hasattr(pipeline, "predict_proba"):
-            probs = pipeline.predict_proba([payload.text])[0]
-            classes = [str(c) for c in getattr(pipeline, "classes_", [])]
-            for cls_name, p in zip(classes, probs):
-                prob_dict[cls_name] = round(float(p), 4)
-            confidence = prob_dict.get(pred_label, 1.0)
-        else:
-            prob_dict = {pred_label: 1.0}
-
-        # Extracción de top características TF-IDF activas en la bitácora
-        lemmas_text = " ".join(steps["lemmatized_or_stemmed"])
-        raw_top_tfidf = extract_top_tfidf_features(pipeline, lemmas_text, top_k=8)
-        top_tfidf = [TopTfidfFeature(term=item["term"], weight=item["weight"]) for item in raw_top_tfidf]
-
-        elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
+        result = run_nlp_prediction(pipeline, payload.text)
+        entities = result["extracted_trading_info"]
+        pred_label = result["prediction"]
 
         # Persistir la operación analizada en el historial estadístico
         history_records = getattr(request.app.state, "history_records", None)
@@ -117,10 +89,10 @@ async def predict_trading_journal(request: Request, payload: PredictionRequest) 
                 "id": len(history_records) + 1,
                 "text": payload.text,
                 "prediction": pred_label,
-                "indicator": entities.get("indicator", "Price_Action"),
-                "action": entities.get("action", "General"),
-                "market": entities.get("market", "Volatility 100"),
-                "operational_error": entities.get("operational_error", "Ninguno"),
+                "indicator": entities.indicator,
+                "action": entities.action,
+                "market": entities.market,
+                "operational_error": entities.operational_error,
                 "timestamp": datetime.now().isoformat(),
             }
             history_records.append(new_record)
@@ -136,34 +108,21 @@ async def predict_trading_journal(request: Request, payload: PredictionRequest) 
 
         return PredictionResponse(
             status="success",
-            text=payload.text,
+            text=result["text"],
             prediction=pred_label,
-            probabilities=prob_dict,
-            confidence=confidence,
-            extracted_trading_info=ExtractedTradingInfo(
-                indicator=entities.get("indicator", "Price_Action"),
-                indicator_code=entities.get("indicator_code", "Price_Action"),
-                action=entities.get("action", "General"),
-                market=entities.get("market", "Volatility 100"),
-                timeframe=entities.get("timeframe", "No especificada"),
-                operational_error=entities.get("operational_error", "Ninguno"),
-                outcome_detected=entities.get("outcome_detected", "No especificado"),
-            ),
-            pipeline_steps=NLPStepBreakdown(
-                raw_text=steps["raw_text"],
-                normalized=steps["normalized"],
-                tokens=steps["tokens"],
-                stopwords_removed=steps["stopwords_removed"],
-                removed_stopwords_list=steps["removed_stopwords_list"],
-                kept_negations=steps["kept_negations"],
-                lemmatized_or_stemmed=steps["lemmatized_or_stemmed"],
-                top_tfidf_features=top_tfidf,
-                active_mode=steps.get("active_mode", "lemma"),
-            ),
-            inference_time_ms=elapsed_ms,
+            probabilities=result["probabilities"],
+            confidence=result["confidence"],
+            extracted_trading_info=entities,
+            pipeline_steps=result["pipeline_steps"],
+            inference_time_ms=result["inference_time_ms"],
             saved_to_history=saved,
         )
 
+    except PipelineNotLoadedError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(exc),
+        ) from exc
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
