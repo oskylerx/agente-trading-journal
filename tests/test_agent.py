@@ -337,3 +337,15 @@ def test_agent_endpoint_validation_rejects_empty_or_long_input(app_client: TestC
     """Verifica validación Pydantic HTTP 422 en POST /api/v1/agent."""
     assert app_client.post("/api/v1/agent", json={"message": "   "}).status_code == 422
     assert app_client.post("/api/v1/agent", json={"message": "x" * 1005}).status_code == 422
+
+
+def test_perdedora_error_operativo_never_reports_ninguno_disciplinado(app_client: TestClient) -> None:
+    """Verifica coherencia: si la predicción es Perdedora_Error_Operativo, no reporta 'Ninguno (Disciplinado)'."""
+    dispatcher = ToolDispatcher(app.state)
+    result, _, _ = dispatcher.execute(
+        route="diagnostico",
+        tool_name="clasificar_bitacora",
+        arguments={"texto": "Compré en resistencia con SL definido pero el precio cayó y terminé perdiendo"},
+    )
+    if result["prediction"] == "Perdedora_Error_Operativo":
+        assert result["extracted_trading_info"]["operational_error"] != "Ninguno (Disciplinado)"

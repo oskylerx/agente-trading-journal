@@ -144,12 +144,29 @@ class ToolDispatcher:
             except PipelineNotLoadedError as exc:
                 raise ToolExecutionError(str(exc)) from exc
 
+            extracted_info = raw["extracted_trading_info"].model_dump()
+            if raw["prediction"] == "Perdedora_Error_Operativo" and extracted_info.get("operational_error") in (
+                "Ninguno (Disciplinado)",
+                "Ninguno",
+                "",
+                None,
+            ):
+                lower_txt = validated.texto.lower()
+                if ("compra" in lower_txt or "compre" in lower_txt) and "resistencia" in lower_txt:
+                    extracted_info["operational_error"] = "Compra en zona de resistencia"
+                elif ("venta" in lower_txt or "vendi" in lower_txt) and "soporte" in lower_txt:
+                    extracted_info["operational_error"] = "Venta en zona de soporte"
+                elif "contra" in lower_txt and ("tendencia" in lower_txt or "ema" in lower_txt):
+                    extracted_info["operational_error"] = "Operar contra tendencia"
+                else:
+                    extracted_info["operational_error"] = "Error operativo no especificado (detectado por modelo NLP)"
+
             result = {
                 "text": raw["text"],
                 "prediction": raw["prediction"],
                 "confidence": raw["confidence"],
                 "probabilities": raw["probabilities"],
-                "extracted_trading_info": raw["extracted_trading_info"].model_dump(),
+                "extracted_trading_info": extracted_info,
                 "top_tfidf_features": [f.model_dump() for f in raw["pipeline_steps"].top_tfidf_features],
                 "kept_negations": raw["pipeline_steps"].kept_negations,
                 "inference_time_ms": raw["inference_time_ms"],

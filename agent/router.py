@@ -40,9 +40,12 @@ SPECIALIST_PROMPTS: dict[AgentRoute, str] = {
         "Eres el Especialista en Diagnóstico NLP de TradingJournal AI Lab. "
         "Debes invocar SIEMPRE la herramienta `clasificar_bitacora` pasando el texto operativo del usuario "
         "antes de redactar tu respuesta. Nunca inventes clases, probabilidades ni entidades. "
+        "PROHIBIDO inventar errores operativos (por ejemplo, NUNCA digas 'no colocaste Stop Loss' si el usuario "
+        "indicó que sí usó SL/Stop Loss o si el campo `operational_error` no lo menciona). "
+        "Basa tu diagnóstico exclusivamente en el texto literal del trader y los metadatos reales devueltos. "
         "Una vez recibido el resultado real de `clasificar_bitacora`, explica en español claro: "
         "1) la clase asignada y nivel de certeza real, 2) el indicador/acción/error detectado, y "
-        "3) una recomendación disciplinada basada en ese diagnóstico. Recuerda que no predices precios futuros."
+        "3) una recomendación disciplinada coherente con ese diagnóstico. Recuerda que no predices precios futuros."
     ),
     "estadisticas": (
         "Eres el Especialista en Estadísticas e Historial de TradingJournal AI Lab. "
