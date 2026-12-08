@@ -1288,5 +1288,105 @@
     "market": "Volatility 75",
     "operational_error": "Ninguno (Disciplinado)",
     "timestamp": "2026-11-02T22:31:31.466218"
+  },
+  {
+    "id": 130,
+    "text": "Entré en compra cuando el RSI estaba en 28, pero no esperé el cierre de la vela y terminé perdiendo",
+    "prediction": "Perdedora_Error_Operativo",
+    "indicator": "RSI (Nivel 28 - Sobreventa)",
+    "action": "Compra",
+    "market": "Volatility 100",
+    "operational_error": "No esperar cierre de vela",
+    "timestamp": "2026-11-05T12:16:05.029967"
+  },
+  {
+    "id": 131,
+    "text": "Operé Volatility 100 en compra tras cruce de EMA 20 y confirmación de vela alcista con RSI en 32, respeté el take profit y salí en ganancia",
+    "prediction": "Ganadora_Disciplinada",
+    "indicator": "RSI (Nivel 32 - Zona Media)",
+    "action": "Compra",
+    "market": "Volatility 100",
+    "operational_error": "Ninguno (Disciplinado)",
+    "timestamp": "2026-11-05T12:16:05.046834"
+  },
+  {
+    "id": 132,
+    "text": "Entré en compra en Volatility 75 sobre soporte con bandas de Bollinger estrechas pero el mercado quedó lateral y cerré en break even sin pérdidas",
+    "prediction": "Riesgo_Neutral",
+    "indicator": "Bandas de Bollinger",
+    "action": "Compra",
+    "market": "Volatility 75",
+    "operational_error": "Ninguno (Disciplinado)",
+    "timestamp": "2026-11-05T12:16:05.063433"
+  },
+  {
+    "id": 133,
+    "text": "hola trading eh fallado",
+    "prediction": "Perdedora_Error_Operativo",
+    "indicator": "Acción del Precio (Price Action)",
+    "action": "Seguimiento / Neutral",
+    "market": "Volatility 100",
+    "operational_error": "Ninguno (Disciplinado)",
+    "timestamp": "2026-11-05T12:19:14.839269"
+  },
+  {
+    "id": 134,
+    "text": "hola trading eh fallado",
+    "prediction": "Perdedora_Error_Operativo",
+    "indicator": "Acción del Precio (Price Action)",
+    "action": "Seguimiento / Neutral",
+    "market": "Volatility 100",
+    "operational_error": "Ninguno (Disciplinado)",
+    "timestamp": "2026-11-05T12:23:02.337572"
+  },
+  {
+    "id": 135,
+    "text": "perdi cuando la vela cayo hacia abajo tocando la EMA 20",
+    "prediction": "Perdedora_Error_Operativo",
+    "indicator": "EMA (20)",
+    "action": "Seguimiento / Neutral",
+    "market": "Volatility 100",
+    "operational_error": "Ninguno (Disciplinado)",
+    "timestamp": "2026-11-12T16:14:16.165706"
+  },
+  {
+    "id": 136,
+    "text": "Operé Volatility 100 en compra tras cruce de EMA 20 y confirmación de vela alcista con RSI en 32, respeté el take profit y salí en ganancia",
+    "prediction": "Ganadora_Disciplinada",
+    "indicator": "RSI (Nivel 32 - Zona Media)",
+    "action": "Compra",
+    "market": "Volatility 100",
+    "operational_error": "Ninguno (Disciplinado)",
+    "timestamp": "2026-11-17T16:15:50.471530"
+  },
+  {
+    "id": 137,
+    "text": "Operé Volatility 100 en compra tras cruce de EMA 20 y confirmación de vela alcista con RSI en 32, respeté el take profit y salí en ganancia",
+    "prediction": "Ganadora_Disciplinada",
+    "indicator": "RSI (Nivel 32 - Zona Media)",
+    "action": "Compra",
+    "market": "Volatility 100",
+    "operational_error": "Ninguno (Disciplinado)",
+    "timestamp": "2026-11-17T16:35:51.731993"
+  },
+  {
+    "id": 138,
+    "text": "Vendí en Crash 500 cuando el MACD giró a la baja pero entré sin stop loss y moví mi riesgo, cerré en pérdida fuerte",
+    "prediction": "Perdedora_Error_Operativo",
+    "indicator": "MACD (Cruce / Histograma)",
+    "action": "Venta",
+    "market": "Crash 500",
+    "operational_error": "Operar sin Stop Loss",
+    "timestamp": "2026-11-17T16:39:37.473570"
+  },
+  {
+    "id": 139,
+    "text": "quiero vender el proximo viernes antes de que la red tenga un halving, la red es de tipo proof of stake",
+    "prediction": "Perdedora_Error_Operativo",
+    "indicator": "Acción del Precio (Price Action)",
+    "action": "Seguimiento / Neutral",
+    "market": "Volatility 100",
+    "operational_error": "Ninguno (Disciplinado)",
+    "timestamp": "2026-11-17T16:41:35.409663"
   }
 ]
