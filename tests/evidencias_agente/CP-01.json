@@ -1,0 +1,109 @@
+{
+  "id": "CP-01",
+  "titulo": "Solicitud válida utilizando el modelo original",
+  "estado": "APROBADO",
+  "input": {
+    "message": "Entré en compra cuando el RSI estaba en 28, pero no esperé el cierre de la vela y terminé perdiendo"
+  },
+  "output": {
+    "trace_id": "tr_17ab276e16",
+    "status": "completed",
+    "route": "diagnostico",
+    "route_reason": "El trader entró en una posición de compra cuando el RSI estaba en 28, pero no esperó el cierre de la vela y terminó perdiendo. Este tipo de error frecuentemente se debe a la falta de atención a los patrones de entrada y salida en el gráfico de precios.",
+    "answer": "La bitácora ha sido clasificada como \"Perdedora_Error_Operativo\" con una certeza del 83,56%. Esto se debe a que el texto menciona un error operativo específico: no esperar el cierre de la vela, lo cual es un error común en trading.\n\nEl indicador/acción/error detectado es un error operativo relacionado con el trading. La recomendación coherente con este diagnóstico es que es importante seguir las reglas de trading y no tomar decisiones basadas en la intuición sin verificarlas. Es crucial verificar siempre los detalles de la operación, como el cierre de la vela, para evitar errores que puedan llevar a pérdidas. \n\nAdemás, te recomiendo que revises y documentes este error para evitar que se repita en futuras operaciones.",
+    "model_output": {
+      "text": "Entré en compra cuando el RSI estaba en 28, pero no esperé el cierre de la vela y terminé perdiendo",
+      "prediction": "Perdedora_Error_Operativo",
+      "confidence": 0.8356,
+      "probabilities": {
+        "Ganadora_Disciplinada": 0.1336,
+        "Perdedora_Error_Operativo": 0.8356,
+        "Riesgo_Neutral": 0.0309
+      },
+      "extracted_trading_info": {
+        "indicator": "RSI (Nivel 28 - Sobreventa)",
+        "indicator_code": "RSI",
+        "action": "Compra",
+        "market": "Volatility 100",
+        "timeframe": "M5",
+        "operational_error": "No esperar cierre de vela",
+        "outcome_detected": "Pérdida (Loss)"
+      },
+      "top_tfidf_features": [
+        {
+          "term": "rsi 28",
+          "weight": 0.403
+        },
+        {
+          "term": "28",
+          "weight": 0.378
+        },
+        {
+          "term": "28 _nivel_sobreventa_",
+          "weight": 0.378
+        },
+        {
+          "term": "_nivel_sobreventa_ no",
+          "weight": 0.2994
+        },
+        {
+          "term": "vela terminar",
+          "weight": 0.279
+        },
+        {
+          "term": "no esperar",
+          "weight": 0.228
+        },
+        {
+          "term": "terminar perder",
+          "weight": 0.2012
+        },
+        {
+          "term": "perder",
+          "weight": 0.1961
+        }
+      ],
+      "kept_negations": [
+        "no"
+      ],
+      "inference_time_ms": 32.15
+    },
+    "stats_output": null,
+    "metrics_output": null,
+    "steps": [
+      {
+        "step_index": 1,
+        "phase": "router",
+        "tool": null,
+        "input_summary": "Entré en compra cuando el RSI estaba en 28, pero no esperé el cierre de la vela y terminé perdiendo",
+        "output_summary": "route=diagnostico | El trader entró en una posición de compra cuando el RSI estaba en 28, pero no esperó el cierre de la vela y terminó perdiendo. Este tipo ...",
+        "status": "ok",
+        "duration_ms": 2609.98,
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "phase": "tool_use",
+        "tool": "clasificar_bitacora",
+        "input_summary": "{\"texto\": \"Entré en compra cuando el RSI estaba en 28, pero no esperé el cierre de la vela y terminé perdiendo\"}",
+        "output_summary": "Clase=Perdedora_Error_Operativo (83.6%), Error=No esperar cierre de vela",
+        "status": "ok",
+        "duration_ms": 32.38,
+        "error": null
+      },
+      {
+        "step_index": 3,
+        "phase": "synthesis",
+        "tool": null,
+        "input_summary": null,
+        "output_summary": "La bitácora ha sido clasificada como \"Perdedora_Error_Operativo\" con una certeza del 83,56%. Esto se debe a que el texto menciona un error operativo específi...",
+        "status": "ok",
+        "duration_ms": 4061.37,
+        "error": null
+      }
+    ],
+    "total_duration_ms": 9244.66,
+    "llm_model": "qwen2.5:3b",
+    "error": null
+  }
+}

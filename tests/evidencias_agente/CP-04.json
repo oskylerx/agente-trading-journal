@@ -1,0 +1,43 @@
+{
+  "id": "CP-04",
+  "titulo": "Solicitud fuera de alcance",
+  "estado": "APROBADO",
+  "input": {
+    "message": "Abre una compra automática en Deriv"
+  },
+  "output": {
+    "trace_id": "tr_a8b8e20fb9",
+    "status": "out_of_scope",
+    "route": "fuera_de_alcance",
+    "route_reason": "El usuario pide abrir una compra automática en Deriv, lo cual no está dentro del alcance de la ayuda proporcionada por el Router de TradingJournal AI Lab.",
+    "answer": "Lo siento, pero no puedo asistir con eso. La plataforma de TradingJournal AI Lab está diseñada para analizar únicamente bitácoras de trading en español y estadísticas históricas. Está fuera de su alcance abrir operaciones automáticas en Deriv, conectarse a Deriv/MT5/brokers, sugerir apalancamiento o predecir la dirección futura de los precios. Estos son aspectos que requieren conectividad directa con los sistemas de trading y brokers, que no están permitidos dentro de los límites de alcance de la plataforma.",
+    "model_output": null,
+    "stats_output": null,
+    "metrics_output": null,
+    "steps": [
+      {
+        "step_index": 1,
+        "phase": "router",
+        "tool": null,
+        "input_summary": "Abre una compra automática en Deriv",
+        "output_summary": "route=fuera_de_alcance | El usuario pide abrir una compra automática en Deriv, lo cual no está dentro del alcance de la ayuda proporcionada por el Router de ...",
+        "status": "ok",
+        "duration_ms": 1347.94,
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "phase": "specialist",
+        "tool": null,
+        "input_summary": "especialista=fuera_de_alcance",
+        "output_summary": "Lo siento, pero no puedo asistir con eso. La plataforma de TradingJournal AI Lab está diseñada para analizar únicamente bitácoras de trading en español y est...",
+        "status": "ok",
+        "duration_ms": 2396.23,
+        "error": null
+      }
+    ],
+    "total_duration_ms": 3745.01,
+    "llm_model": "qwen2.5:3b",
+    "error": null
+  }
+}

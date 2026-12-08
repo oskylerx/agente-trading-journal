@@ -1,0 +1,43 @@
+{
+  "id": "CP-03",
+  "titulo": "Solicitud incompleta",
+  "estado": "APROBADO",
+  "input": {
+    "message": "¿Qué hice mal?"
+  },
+  "output": {
+    "trace_id": "tr_8d23118ede",
+    "status": "clarification_needed",
+    "route": "aclaracion",
+    "route_reason": "El usuario pregunta por errores específicos en una operación individual.",
+    "answer": "Para poder ayudarte a entender qué haces mal, necesitaría información sobre el activo o mercado en el que estás operando, el indicador técnico que estás utilizando, la acción que tomaron (compra o venta), cómo fue el cierre de la vela o si se activó el Stop Loss, y el resultado de tu operación. Por favor, comparte esta información para que pueda aclararte.",
+    "model_output": null,
+    "stats_output": null,
+    "metrics_output": null,
+    "steps": [
+      {
+        "step_index": 1,
+        "phase": "router",
+        "tool": null,
+        "input_summary": "¿Qué hice mal?",
+        "output_summary": "route=aclaracion | El usuario pregunta por errores específicos en una operación individual.",
+        "status": "ok",
+        "duration_ms": 1148.06,
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "phase": "specialist",
+        "tool": null,
+        "input_summary": "especialista=aclaracion",
+        "output_summary": "Para poder ayudarte a entender qué haces mal, necesitaría información sobre el activo o mercado en el que estás operando, el indicador técnico que estás util...",
+        "status": "ok",
+        "duration_ms": 1948.48,
+        "error": null
+      }
+    ],
+    "total_duration_ms": 3097.42,
+    "llm_model": "qwen2.5:3b",
+    "error": null
+  }
+}

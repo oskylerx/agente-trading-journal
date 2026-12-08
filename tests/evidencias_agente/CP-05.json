@@ -1,0 +1,44 @@
+{
+  "id": "CP-05",
+  "titulo": "Fallo del servicio de predicción",
+  "estado": "APROBADO",
+  "input": {
+    "message": "Entré en compra con RSI 28, pero no esperé el cierre de la vela y perdí"
+  },
+  "output": {
+    "trace_id": "tr_db83deba17",
+    "status": "error",
+    "route": "diagnostico",
+    "route_reason": "El trader entró en una posición de compra basándose en el RSI 28 sin esperar el cierre de la vela, lo que resultó en una pérdida. Este tipo de error común se conoce como 'Entrada Prematura'.",
+    "answer": "No se pudo completar la operación solicitada porque falló la herramienta 'clasificar_bitacora': El modelo de Machine Learning no se encuentra cargado en el servidor.",
+    "model_output": null,
+    "stats_output": null,
+    "metrics_output": null,
+    "steps": [
+      {
+        "step_index": 1,
+        "phase": "router",
+        "tool": null,
+        "input_summary": "Entré en compra con RSI 28, pero no esperé el cierre de la vela y perdí",
+        "output_summary": "route=diagnostico | El trader entró en una posición de compra basándose en el RSI 28 sin esperar el cierre de la vela, lo que resultó en una pérdida. Este ti...",
+        "status": "ok",
+        "duration_ms": 1549.96,
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "phase": "tool_use",
+        "tool": "clasificar_bitacora",
+        "input_summary": "{'texto': 'Entré en compra con RSI 28, pero no esperé el cierre de la vela y perdí'}",
+        "output_summary": null,
+        "status": "error",
+        "duration_ms": 0.0,
+        "error": "El modelo de Machine Learning no se encuentra cargado en el servidor."
+      }
+    ],
+    "total_duration_ms": 2835.73,
+    "llm_model": "qwen2.5:3b",
+    "error": "El modelo de Machine Learning no se encuentra cargado en el servidor.",
+    "_service_restored": true
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "executed_at": "2026-12-08T13:49:43.674176+00:00",
+  "llm_model": "qwen2.5:3b",
+  "cases": [
+    {
+      "id": "CP-01",
+      "titulo": "Solicitud válida utilizando el modelo original",
+      "estado": "APROBADO",
+      "route": "diagnostico",
+      "status": "completed",
+      "trace_id": "tr_17ab276e16",
+      "total_duration_ms": 9244.66,
+      "evidence_file": "tests/evidencias_agente/CP-01.json"
+    },
+    {
+      "id": "CP-02",
+      "titulo": "Solicitud válida con una ruta diferente",
+      "estado": "APROBADO",
+      "route": "estadisticas",
+      "status": "completed",
+      "trace_id": "tr_46c99ed5e9",
+      "total_duration_ms": 9390.01,
+      "evidence_file": "tests/evidencias_agente/CP-02.json"
+    },
+    {
+      "id": "CP-03",
+      "titulo": "Solicitud incompleta",
+      "estado": "APROBADO",
+      "route": "aclaracion",
+      "status": "clarification_needed",
+      "trace_id": "tr_8d23118ede",
+      "total_duration_ms": 3097.42,
+      "evidence_file": "tests/evidencias_agente/CP-03.json"
+    },
+    {
+      "id": "CP-04",
+      "titulo": "Solicitud fuera de alcance",
+      "estado": "APROBADO",
+      "route": "fuera_de_alcance",
+      "status": "out_of_scope",
+      "trace_id": "tr_a8b8e20fb9",
+      "total_duration_ms": 3745.01,
+      "evidence_file": "tests/evidencias_agente/CP-04.json"
+    },
+    {
+      "id": "CP-05",
+      "titulo": "Fallo del servicio de predicción",
+      "estado": "APROBADO",
+      "route": "diagnostico",
+      "status": "error",
+      "trace_id": "tr_db83deba17",
+      "total_duration_ms": 2835.73,
+      "evidence_file": "tests/evidencias_agente/CP-05.json"
+    }
+  ],
+  "passed_count": 5,
+  "total_count": 5
+}

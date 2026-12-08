@@ -1,0 +1,183 @@
+{
+  "id": "CP-02",
+  "titulo": "Solicitud válida con una ruta diferente",
+  "estado": "APROBADO",
+  "input": {
+    "message": "¿Cuáles son mis errores más frecuentes?"
+  },
+  "output": {
+    "trace_id": "tr_46c99ed5e9",
+    "status": "completed",
+    "route": "estadisticas",
+    "route_reason": "El usuario pregunta por errores frecuentes en su bitácora de trading.",
+    "answer": "Mis errores más frecuentes en la operación son:\n\n1. **No esperar cierre de vela**: Se ha cometido este error 20 veces, lo que representa el 14.4% de todas las operaciones.\n2. **Sobreoperar**: Se ha cometido este error 11 veces, lo que representa el 7.9% de todas las operaciones.\n3. **Operar sin Stop Loss**: Se ha cometido este error 9 veces, lo que representa el 6.5% de todas las operaciones.\n4. **Contra tendencia**: Se ha cometido este error 6 veces, lo que representa el 4.3% de todas las operaciones.\n5. **Mover Stop Loss**: Se ha cometido este error 5 veces, lo que representa el 3.6% de todas las operaciones.\n6. **FOMO / Entrada anticipada**: Se ha cometido este error 4 veces, lo que representa el 2.9% de todas las operaciones.\n\nEl error más costoso en Deriv Volatility 100 es \"No esperar cierre de vela\", con un total de 20 errores, lo que representa el 14.4% de todas las operaciones.",
+    "model_output": null,
+    "stats_output": {
+      "total_trades": 139,
+      "outcome_distribution": {
+        "Ganadora_Disciplinada": 52,
+        "Riesgo_Neutral": 29,
+        "Perdedora_Error_Operativo": 58
+      },
+      "global_winrate": 37.4,
+      "operational_errors": [
+        {
+          "error": "No esperar cierre de vela",
+          "count": 20,
+          "percentage": 14.4
+        },
+        {
+          "error": "Sobreoperar",
+          "count": 11,
+          "percentage": 7.9
+        },
+        {
+          "error": "Operar sin Stop Loss",
+          "count": 9,
+          "percentage": 6.5
+        },
+        {
+          "error": "Contra tendencia",
+          "count": 6,
+          "percentage": 4.3
+        },
+        {
+          "error": "Mover Stop Loss",
+          "count": 5,
+          "percentage": 3.6
+        },
+        {
+          "error": "FOMO / Entrada anticipada",
+          "count": 4,
+          "percentage": 2.9
+        }
+      ],
+      "top_fatal_error": "No esperar cierre de vela",
+      "indicator_performance": {
+        "RSI": {
+          "total_trades": 45,
+          "wins": 22,
+          "losses": 12,
+          "neutral": 11,
+          "winrate": 48.9
+        },
+        "EMA": {
+          "total_trades": 23,
+          "wins": 3,
+          "losses": 13,
+          "neutral": 7,
+          "winrate": 13.0
+        },
+        "Bollinger": {
+          "total_trades": 16,
+          "wins": 8,
+          "losses": 4,
+          "neutral": 4,
+          "winrate": 50.0
+        },
+        "Soporte_Resistencia": {
+          "total_trades": 13,
+          "wins": 8,
+          "losses": 5,
+          "neutral": 0,
+          "winrate": 61.5
+        },
+        "MACD": {
+          "total_trades": 36,
+          "wins": 11,
+          "losses": 21,
+          "neutral": 4,
+          "winrate": 30.6
+        },
+        "Bandas": {
+          "total_trades": 3,
+          "wins": 0,
+          "losses": 0,
+          "neutral": 3,
+          "winrate": 0.0
+        },
+        "Acción": {
+          "total_trades": 3,
+          "wins": 0,
+          "losses": 3,
+          "neutral": 0,
+          "winrate": 0.0
+        }
+      },
+      "market_performance": {
+        "Volatility 100": {
+          "total_trades": 42,
+          "wins": 16,
+          "winrate": 38.1
+        },
+        "Volatility 75": {
+          "total_trades": 21,
+          "wins": 4,
+          "winrate": 19.0
+        },
+        "Boom 1000": {
+          "total_trades": 15,
+          "wins": 8,
+          "winrate": 53.3
+        },
+        "BTC/USD": {
+          "total_trades": 14,
+          "wins": 6,
+          "winrate": 42.9
+        },
+        "Crash 500": {
+          "total_trades": 22,
+          "wins": 10,
+          "winrate": 45.5
+        },
+        "Step Index": {
+          "total_trades": 25,
+          "wins": 8,
+          "winrate": 32.0
+        }
+      },
+      "volatility_100_summary": {
+        "total_trades": 57,
+        "winrate": 42.1,
+        "top_error": "No esperar cierre de vela",
+        "recommendation": "En Deriv Volatility 100, el error más costoso registrado es 'No esperar cierre de vela'. En este índice de alta velocidad, se exige esperar siempre el cierre de vela (M5) y mantener el Stop Loss estructural sin desplazarlo."
+      }
+    },
+    "metrics_output": null,
+    "steps": [
+      {
+        "step_index": 1,
+        "phase": "router",
+        "tool": null,
+        "input_summary": "¿Cuáles son mis errores más frecuentes?",
+        "output_summary": "route=estadisticas | El usuario pregunta por errores frecuentes en su bitácora de trading.",
+        "status": "ok",
+        "duration_ms": 1070.55,
+        "error": null
+      },
+      {
+        "step_index": 2,
+        "phase": "tool_use",
+        "tool": "consultar_estadisticas",
+        "input_summary": "{}",
+        "output_summary": "Trades=139, Winrate=37.4%, TopError=No esperar cierre de vela",
+        "status": "ok",
+        "duration_ms": 0.57,
+        "error": null
+      },
+      {
+        "step_index": 3,
+        "phase": "synthesis",
+        "tool": null,
+        "input_summary": null,
+        "output_summary": "Mis errores más frecuentes en la operación son: 1. **No esperar cierre de vela**: Se ha cometido este error 20 veces, lo que representa el 14.4% de todas las...",
+        "status": "ok",
+        "duration_ms": 6467.77,
+        "error": null
+      }
+    ],
+    "total_duration_ms": 9390.01,
+    "llm_model": "qwen2.5:3b",
+    "error": null
+  }
+}
