@@ -152,7 +152,12 @@ class ToolDispatcher:
                 None,
             ):
                 lower_txt = validated.texto.lower()
-                if ("compra" in lower_txt or "compre" in lower_txt) and "resistencia" in lower_txt:
+                if (
+                    ("no poner" in lower_txt or "no puse" in lower_txt or "no coloque" in lower_txt or "sin " in lower_txt)
+                    and ("sl" in lower_txt.split() or "stop loss" in lower_txt or "stop" in lower_txt.split())
+                ):
+                    extracted_info["operational_error"] = "Operar sin Stop Loss"
+                elif ("compra" in lower_txt or "compre" in lower_txt) and "resistencia" in lower_txt:
                     extracted_info["operational_error"] = "Compra en zona de resistencia"
                 elif ("venta" in lower_txt or "vendi" in lower_txt) and "soporte" in lower_txt:
                     extracted_info["operational_error"] = "Venta en zona de soporte"
