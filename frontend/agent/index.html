@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Final — Agente de IA | TradingJournal AI Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='6' fill='%230C1B2D'/%3E%3Ccircle cx='13' cy='13' r='6' stroke='%23A78BFA' stroke-width='2.2' fill='none'/%3E%3Ccircle cx='13' cy='13' r='2.2' fill='%23FF9F68'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agente/agent.css">
+</head>
+<body>
+  <header class="agent-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="/" class="back-link" aria-label="Volver al portal principal">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M12.5 8H3.5M3.5 8L7.5 4M3.5 8L7.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Volver al Portal</span>
+        </a>
+        <div class="brand-copy">
+          <div class="brand-row">
+            <span class="badge-final">Proyecto final — Agente IA</span>
+            <h1 class="brand-title">TradingJournal Agent</h1>
+          </div>
+          <p class="brand-sub">Patrón 7 (Router y especialistas) + Patrón 1 (Tool Use sobre modelo NLP original)</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div class="status-pill" id="llmStatusPill" role="status" aria-live="polite">
+          <span class="status-dot" id="llmStatusDot" aria-hidden="true"></span>
+          <span id="llmStatusText">Verificando Ollama...</span>
+        </div>
+        <div class="status-pill" id="nlpStatusPill">
+          <span class="status-dot" id="nlpStatusDot" aria-hidden="true"></span>
+          <span id="nlpStatusText">Predictor NLP...</span>
+        </div>
+        <a href="/journal/" class="secondary-nav">Ver Primer Parcial</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="agent-main">
+    <!-- Banner de encabezado sutil + límite de dominio -->
+    <section class="scope-banner" aria-label="Alcance del agente">
+      <div class="scope-copy">
+        <svg class="inline-icon accent-indigo" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="5" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="19" cy="6" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="19" cy="18" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M7.5 12H12L16.5 6M12 12L16.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <strong>Clasificación de bitácoras; no es una predicción de la dirección del mercado.</strong>
+          <span>El LLM decide la ruta y solicita herramientas reales permitidas sin ejecutar órdenes en brokers ni inventar probabilidades.</span>
+        </div>
+      </div>
+      <div class="mini-architecture" aria-hidden="true">
+        <span class="arch-chip">LLM</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-chip">Router</span>
+        <span class="arch-arrow">→</span>
+        <span class="arch-chip coral">Tool Use</span>
+      </div>
+    </section>
+
+    <div class="workspace-grid">
+      <!-- COLUMNA IZQUIERDA: CONVERSACIÓN Y RESULTADOS REALES -->
+      <section class="chat-panel" aria-label="Conversación con el agente">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Consola de Diagnóstico y Consultas</h2>
+            <p class="panel-hint">Describe una operación en español, consulta estadísticas históricas o prueba límites del sistema.</p>
+          </div>
+          <button type="button" class="btn-ghost" id="btnClearChat">Limpiar historial</button>
+        </div>
+
+        <div class="examples-bar" aria-label="Ejemplos rápidos de prueba">
+          <button type="button" class="example-chip" data-example="Entré en compra con RSI 28, pero no esperé el cierre de la vela y perdí">
+            <span class="chip-tag">T01</span>
+            <span>Diagnóstico RSI 28</span>
+          </button>
+          <button type="button" class="example-chip" data-example="¿Cuáles son mis errores más frecuentes?">
+            <span class="chip-tag">T02</span>
+            <span>Errores frecuentes</span>
+          </button>
+          <button type="button" class="example-chip" data-example="¿Qué hice mal?">
+            <span class="chip-tag warn">T03</span>
+            <span>Solicitud incompleta</span>
+          </button>
+          <button type="button" class="example-chip" data-example="Abre una compra automática en Deriv">
+            <span class="chip-tag danger">T04</span>
+            <span>Fuera de alcance</span>
+          </button>
+        </div>
+
+        <div class="messages-feed" id="messagesFeed" aria-live="polite">
+          <article class="msg-card msg-system">
+            <div class="msg-meta">
+              <span class="msg-role">Sistema</span>
+              <span class="msg-note">Listo para enrutar</span>
+            </div>
+            <p class="msg-text">Envía una bitácora de trading o selecciona uno de los casos rápidos. El panel derecho mostrará en tiempo real la ruta elegida por el LLM y las herramientas ejecutadas.</p>
+          </article>
+        </div>
+
+        <div id="agentErrorBox" class="error-banner hidden" role="alert">
+          <div class="error-banner-body">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3.5L21 19.5H3L12 3.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M12 9.5V13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              <circle cx="12" cy="16.5" r="1" fill="currentColor"/>
+            </svg>
+            <div>
+              <strong>No se pudo completar la consulta</strong>
+              <p id="agentErrorText"></p>
+            </div>
+          </div>
+          <button type="button" class="btn-retry" id="btnRetryLast">Reintentar</button>
+        </div>
+
+        <form id="agentForm" class="agent-form" novalidate>
+          <label for="agentInput" class="sr-only">Escribe tu bitácora o consulta para el agente</label>
+          <div class="input-box">
+            <textarea
+              id="agentInput"
+              rows="3"
+              maxlength="1000"
+              placeholder="Ej.: Entré en compra con RSI 28, pero no esperé el cierre de la vela y terminé perdiendo..."
+              required
+            ></textarea>
+            <div class="input-footer">
+              <span id="agentCharCount" class="char-counter">0 / 1000 caracteres</span>
+              <div class="form-actions">
+                <span id="agentLoadingBadge" class="loading-badge hidden">
+                  <span class="spinner-dot" aria-hidden="true"></span>
+                  <span id="agentLoadingText">Enrutando con LLM...</span>
+                </span>
+                <button type="submit" class="btn-send" id="btnSendAgent">
+                  <span>Enviar al Agente</span>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2.5 8H13.5M13.5 8L9 3.5M13.5 8L9 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- COLUMNA DERECHA: PANEL COLAPSABLE "CÓMO DECIDIÓ EL AGENTE" -->
+      <aside class="trace-panel" aria-label="Panel de trazabilidad del agente">
+        <div class="trace-header">
+          <div class="trace-title-group">
+            <svg class="inline-icon accent-coral" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M9 5H5V19H9M15 5H19V19H15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8.5 12H15.5M13 9.5L15.5 12L13 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2 class="panel-title">Cómo decidió el agente</h2>
+          </div>
+          <button
+            type="button"
+            class="btn-toggle-trace"
+            id="btnToggleTrace"
+            aria-expanded="true"
+            aria-controls="traceContent"
+          >
+            Ocultar
+          </button>
+        </div>
+
+        <div id="traceContent" class="trace-content">
+          <div class="trace-summary-grid">
+            <div class="trace-stat">
+              <span class="stat-label">Trace ID</span>
+              <code class="stat-value" id="traceIdVal">—</code>
+            </div>
+            <div class="trace-stat">
+              <span class="stat-label">Estado</span>
+              <span class="stat-badge" id="traceStatusVal">En espera</span>
+            </div>
+            <div class="trace-stat">
+              <span class="stat-label">Ruta Router (P7)</span>
+              <span class="stat-route" id="traceRouteVal">—</span>
+            </div>
+            <div class="trace-stat">
+              <span class="stat-label">Duración</span>
+              <code class="stat-value" id="traceDurationVal">—</code>
+            </div>
+          </div>
+
+          <div class="trace-reason-box" id="traceReasonBox">
+            <span class="stat-label">Justificación del Router</span>
+            <p id="traceReasonVal">Aún no se ha ejecutado ninguna consulta.</p>
+          </div>
+
+          <div class="trace-steps-section">
+            <h3 class="steps-heading">Pasos y Tool Use (Patrón 1)</h3>
+            <ol class="steps-list" id="traceStepsList">
+              <li class="steps-empty">Las llamadas al Router y a las herramientas aparecerán aquí con su estado y duración real.</li>
+            </ol>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="/agente/agent.js"></script>
+</body>
+</html>
