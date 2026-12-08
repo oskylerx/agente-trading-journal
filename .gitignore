@@ -13,3 +13,12 @@ Thumbs.db
 
 # Documento PDF del docente (local)
 Proyecto_Integrador.pdf
+
+# Paquetes temporales, trazas locales y MDs de planificación interna
+*.zip
+LEEME_PASO_CERO.md
+logs/
+docs/CODEBASE_AUDIT.md
+docs/UI_DESIGN_SYSTEM.md
+docs/AGENT_IMPLEMENTATION_PLAN.md
+docs/AGENT_TASKS.md
